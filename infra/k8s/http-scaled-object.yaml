@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: angry-almeida-9b878f5abe-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-42803a-coll-2a80c548a3f148cebf20e0d348385b13/ # e.g. /infallible-naveen-... angry-almeida-9b878f5abe/
+  scaleTargetRef:
+    name: angry-almeida-9b878f5abe-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: angry-almeida-9b878f5abe-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
